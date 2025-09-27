@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Sky-inspired weather app design system */
+    --background: 220 50% 98%;
+    --foreground: 230 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 20% 15%;
+
+    --primary: 210 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 195 60% 85%;
+    --secondary-foreground: 210 40% 20%;
+
+    --muted: 210 30% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    --accent: 200 90% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 15% 96%;
+    --ring: 210 80% 60%;
+
+    --radius: 0.75rem;
+
+    /* Weather app specific tokens */
+    --weather-gradient-start: 210 100% 70%;
+    --weather-gradient-end: 240 80% 60%;
+    --glass-bg: 0 0% 100%;
+    --glass-border: 220 30% 90%;
+    --shadow-weather: 210 50% 85%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark theme for weather app */
+    --background: 230 25% 8%;
+    --foreground: 210 40% 95%;
+
+    --card: 230 20% 12%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 230 20% 12%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 210 80% 65%;
+    --primary-foreground: 230 20% 10%;
+
+    --secondary: 220 25% 20%;
+    --secondary-foreground: 210 40% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 200 90% 75%;
+    --accent-foreground: 230 20% 10%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 25%;
+    --input: 220 15% 20%;
+    --ring: 210 80% 65%;
+
+    /* Dark theme weather tokens */
+    --weather-gradient-start: 210 80% 35%;
+    --weather-gradient-end: 240 60% 25%;
+    --glass-bg: 230 15% 15%;
+    --glass-border: 220 20% 30%;
+    --shadow-weather: 230 50% 5%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, hsl(var(--weather-gradient-start)), hsl(var(--weather-gradient-end)));
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Glass morphism utility classes */
+  .glass {
+    background: hsla(var(--glass-bg), 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(var(--glass-border), 0.3);
+    box-shadow: 0 8px 32px hsla(var(--shadow-weather), 0.1);
+  }
+
+  .weather-card-shadow {
+    box-shadow: 0 20px 40px hsla(var(--shadow-weather), 0.15),
+                0 8px 16px hsla(var(--shadow-weather), 0.1);
+  }
+
+  /* Smooth animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
